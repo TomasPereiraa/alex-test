@@ -26,7 +26,13 @@
       });
 
       const data = await res.json();
-      document.getElementById('msg').textContent = data.message || data.error;
+
+      if (data.session) {
+        localStorage.setItem('session', JSON.stringify(data.session));
+        window.location.href = 'dashboard.html';
+      } else {
+        document.getElementById('msg').textContent = data.error;
+      }
     });
   </script>
 </body>
